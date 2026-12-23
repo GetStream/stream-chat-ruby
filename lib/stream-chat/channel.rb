@@ -35,11 +35,12 @@ module StreamChat
       @members = T.let([], T::Array[StringKeyHash])
     end
 
+    # Relative URL of the channel. The type and the id are already percent-encoded.
     sig { returns(String) }
     def url
       raise StreamChannelException, 'channel does not have an id' if @id.nil?
 
-      "channels/#{@channel_type}/#{@id}"
+      "channels/#{StreamChat.path_segment(@channel_type)}/#{StreamChat.path_segment(@id)}"
     end
 
     # Gets multiple messages from the channel.
@@ -83,14 +84,14 @@ module StreamChat
     sig { params(message_id: String, reaction: StringKeyHash, user_id: String).returns(StreamChat::StreamResponse) }
     def send_reaction(message_id, reaction, user_id)
       payload = { reaction: add_user_id(reaction, user_id) }
-      @client.post("messages/#{message_id}/reaction", data: payload)
+      @client.post("messages/#{StreamChat.path_segment(message_id)}/reaction", data: payload)
     end
 
     # Delete a reaction from a message.
     sig { params(message_id: String, reaction_type: String, user_id: String).returns(StreamChat::StreamResponse) }
     def delete_reaction(message_id, reaction_type, user_id)
       @client.delete(
-        "messages/#{message_id}/reaction/#{reaction_type}",
+        "messages/#{StreamChat.path_segment(message_id)}/reaction/#{StreamChat.path_segment(reaction_type)}",
         params: { user_id: user_id }
       )
     end
@@ -106,10 +107,9 @@ module StreamChat
     sig { params(options: T.untyped).returns(StreamChat::StreamResponse) }
     def query(**options)
       payload = { state: true, data: @custom_data }.merge(options)
-      url = "channels/#{@channel_type}"
-      url = "#{url}/#{@id}" unless @id.nil?
+      path = @id.nil? ? "channels/#{StreamChat.path_segment(@channel_type)}" : url
 
-      state = @client.post("#{url}/query", data: payload)
+      state = @client.post("#{path}/query", data: payload)
       @id = state['channel']['id'] if @id.nil?
       state
     end
@@ -118,8 +118,7 @@ module StreamChat
     # Updates the channel's members attribute with fresh data.
     sig { returns(StreamChat::StreamResponse) }
     def refresh_state
-      url = "channels/#{@channel_type}/#{@id}/query"
-      state = @client.post(url, data: { state: true })
+      state = @client.post("#{url}/query", data: { state: true })
 
       # Members can be at top level or inside channel object (like Go's updateChannel)
       if state['members'] && !state['members'].empty?
@@ -212,7 +211,7 @@ module StreamChat
           pinned: true
         }
       }
-      @client.patch("#{url}/member/#{CGI.escape(user_id)}", data: payload)
+      @client.patch("#{url}/member/#{StreamChat.path_segment(user_id)}", data: payload)
     end
 
     # Unins a channel for a user.
@@ -225,7 +224,7 @@ module StreamChat
           pinned: false
         }
       }
-      @client.patch("#{url}/member/#{CGI.escape(user_id)}", data: payload)
+      @client.patch("#{url}/member/#{StreamChat.path_segment(user_id)}", data: payload)
     end
 
     # Archives a channel for a user.
@@ -238,7 +237,7 @@ module StreamChat
           archived: true
         }
       }
-      @client.patch("#{url}/member/#{CGI.escape(user_id)}", data: payload)
+      @client.patch("#{url}/member/#{StreamChat.path_segment(user_id)}", data: payload)
     end
 
     # Archives a channel for a user.
@@ -251,7 +250,7 @@ module StreamChat
           archived: false
         }
       }
-      @client.patch("#{url}/member/#{CGI.escape(user_id)}", data: payload)
+      @client.patch("#{url}/member/#{StreamChat.path_segment(user_id)}", data: payload)
     end
 
     # Updates a member partially in the channel.
@@ -261,7 +260,7 @@ module StreamChat
       raise StreamChannelException, 'set or unset is required' if set.nil? && unset.nil?
 
       payload = { set: set, unset: unset }
-      @client.patch("#{url}/member/#{CGI.escape(user_id)}", data: payload)
+      @client.patch("#{url}/member/#{StreamChat.path_segment(user_id)}", data: payload)
     end
 
     # Adds members to the channel.
@@ -340,13 +339,13 @@ module StreamChat
     # List the message replies for a parent message.
     sig { params(parent_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def get_replies(parent_id, **options)
-      @client.get("messages/#{parent_id}/replies", params: options)
+      @client.get("messages/#{StreamChat.path_segment(parent_id)}/replies", params: options)
     end
 
     # List the reactions, supports pagination.
     sig { params(message_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def get_reactions(message_id, **options)
-      @client.get("messages/#{message_id}/reactions", params: options)
+      @client.get("messages/#{StreamChat.path_segment(message_id)}/reactions", params: options)
     end
 
     # Bans a user from this channel.
