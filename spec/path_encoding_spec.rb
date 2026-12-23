@@ -322,6 +322,14 @@ describe 'request path encoding' do
   end
 
   describe 'channels' do
+    it 'creates a channel with an empty id like one without an id' do
+      channel = @client.channel('messaging', channel_id: '', data: { 'members' => %w[jane john] })
+      channel.create('jane')
+
+      expect(sent_request[:path]).to eq('/channels/messaging/query')
+      expect(channel.id).to eq('generated')
+    end
+
     it 'queries a channel without an id' do
       channel = @client.channel('a/b')
       channel.query

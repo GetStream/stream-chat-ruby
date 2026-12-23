@@ -107,10 +107,12 @@ module StreamChat
     sig { params(options: T.untyped).returns(StreamChat::StreamResponse) }
     def query(**options)
       payload = { state: true, data: @custom_data }.merge(options)
-      path = @id.nil? ? "channels/#{StreamChat.path_segment(@channel_type)}" : url
+      # Like nil, an empty id lets the API derive it from the members.
+      without_id = @id.nil? || @id.empty?
+      path = without_id ? "channels/#{StreamChat.path_segment(@channel_type)}" : url
 
       state = @client.post("#{path}/query", data: payload)
-      @id = state['channel']['id'] if @id.nil?
+      @id = state['channel']['id'] if without_id
       state
     end
 
