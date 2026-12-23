@@ -183,7 +183,7 @@ module StreamChat
     # @option data [String] :team Team name
     sig { params(key: String, data: T.untyped).returns(StreamChat::StreamResponse) }
     def get_config(key, data = {})
-      @client.get("api/v2/moderation/config/#{key}", params: data)
+      @client.get("api/v2/moderation/config/#{StreamChat.path_segment(key)}", params: data)
     end
 
     # Deletes moderation config
@@ -193,7 +193,7 @@ module StreamChat
     # @option data [String] :team Team name
     sig { params(key: String, data: T.untyped).returns(StreamChat::StreamResponse) }
     def delete_config(key, data = {})
-      @client.delete("api/v2/moderation/config/#{key}", params: data)
+      @client.delete("api/v2/moderation/config/#{StreamChat.path_segment(key)}", params: data)
     end
 
     # Queries moderation configs

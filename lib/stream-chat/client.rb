@@ -186,13 +186,13 @@ module StreamChat
         user_id: user_id,
         review_details: details
       }
-      patch("moderation/reports/#{report_id}", data: data)
+      patch("moderation/reports/#{StreamChat.path_segment(report_id)}", data: data)
     end
 
     # Returns a message.
     sig { params(id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def get_message(id, **options)
-      get("messages/#{id}", params: options)
+      get("messages/#{StreamChat.path_segment(id)}", params: options)
     end
 
     # Searches for messages.
@@ -265,7 +265,7 @@ module StreamChat
     # Deletes a user synchronously.
     sig { params(user_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def delete_user(user_id, **options)
-      delete("users/#{user_id}", params: options)
+      delete("users/#{StreamChat.path_segment(user_id)}", params: options)
     end
 
     # Restores a user synchronously.
@@ -285,7 +285,7 @@ module StreamChat
     # To reactivate a user, use `reactivate_user` method.
     sig { params(user_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def deactivate_user(user_id, **options)
-      post("users/#{user_id}/deactivate", params: options)
+      post("users/#{StreamChat.path_segment(user_id)}/deactivate", params: options)
     end
 
     # Deactivates a users
@@ -299,14 +299,14 @@ module StreamChat
     # Reactivates a deactivated user. Use deactivate_user to deactivate a user.
     sig { params(user_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def reactivate_user(user_id, **options)
-      post("users/#{user_id}/reactivate", params: options)
+      post("users/#{StreamChat.path_segment(user_id)}/reactivate", params: options)
     end
 
     # Exports a user. It exports a user and returns an object
     # containing all of it's data.
     sig { params(user_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def export_user(user_id, **options)
-      get("users/#{user_id}/export", params: options)
+      get("users/#{StreamChat.path_segment(user_id)}/export", params: options)
     end
 
     # Bans a user. Users can be banned from an app entirely or from a channel.
@@ -410,7 +410,7 @@ module StreamChat
     #  commits a message.
     sig { params(message_id: String).returns(StreamChat::StreamResponse) }
     def commit_message(message_id)
-      post("messages/#{message_id}/commit")
+      post("messages/#{StreamChat.path_segment(message_id)}/commit")
     end
 
     # Updates a message. Fully overwrites a message.
@@ -419,7 +419,7 @@ module StreamChat
     def update_message(message)
       raise ArgumentError, 'message must have an id' unless message.key? 'id'
 
-      post("messages/#{message['id']}", data: { message: message })
+      post("messages/#{StreamChat.path_segment(message['id'])}", data: { message: message })
     end
 
     # Updates a message partially.
@@ -429,13 +429,13 @@ module StreamChat
     def update_message_partial(message_id, updates, user_id: nil, **options)
       params = updates.merge(options)
       params['user'] = { id: user_id } if user_id
-      put("messages/#{message_id}", data: params)
+      put("messages/#{StreamChat.path_segment(message_id)}", data: params)
     end
 
     # Deletes a message.
     sig { params(message_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def delete_message(message_id, **options)
-      delete("messages/#{message_id}", params: options)
+      delete("messages/#{StreamChat.path_segment(message_id)}", params: options)
     end
 
     # Deletes a message with hard delete option.
@@ -472,7 +472,7 @@ module StreamChat
     sig { params(message_id: String, undeleted_by: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def undelete_message(message_id, undeleted_by, **options)
       payload = { undeleted_by: undeleted_by }.merge(options)
-      post("messages/#{message_id}/undelete", data: payload)
+      post("messages/#{StreamChat.path_segment(message_id)}/undelete", data: payload)
     end
 
     # Queries banned users.
@@ -537,7 +537,7 @@ module StreamChat
     # Returns a channel types.
     sig { params(channel_type: String).returns(StreamChat::StreamResponse) }
     def get_channel_type(channel_type)
-      get("channeltypes/#{channel_type}")
+      get("channeltypes/#{StreamChat.path_segment(channel_type)}")
     end
 
     # Returns a list of channel types.
@@ -549,13 +549,13 @@ module StreamChat
     # Updates a channel type.
     sig { params(channel_type: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def update_channel_type(channel_type, **options)
-      put("channeltypes/#{channel_type}", data: options)
+      put("channeltypes/#{StreamChat.path_segment(channel_type)}", data: options)
     end
 
     # Deletes a channel type.
     sig { params(channel_type: String).returns(StreamChat::StreamResponse) }
     def delete_channel_type(channel_type)
-      delete("channeltypes/#{channel_type}")
+      delete("channeltypes/#{StreamChat.path_segment(channel_type)}")
     end
 
     # Creates a channel instance
@@ -602,7 +602,7 @@ module StreamChat
     # @return [StreamChat::StreamResponse] API response
     sig { params(campaign_id: String).returns(StreamChat::StreamResponse) }
     def get_campaign(campaign_id)
-      get("campaigns/#{campaign_id}")
+      get("campaigns/#{StreamChat.path_segment(campaign_id)}")
     end
 
     # Updates a campaign.
@@ -612,7 +612,7 @@ module StreamChat
     # @return [StreamChat::StreamResponse] API response
     sig { params(campaign_id: String, data: StringKeyHash).returns(StreamChat::StreamResponse) }
     def update_campaign(campaign_id, data)
-      put("campaigns/#{campaign_id}", data: data)
+      put("campaigns/#{StreamChat.path_segment(campaign_id)}", data: data)
     end
 
     # Deletes a campaign.
@@ -622,7 +622,7 @@ module StreamChat
     # @return [StreamChat::StreamResponse] API response
     sig { params(campaign_id: String, options: T.untyped).returns(StreamChat::StreamResponse) }
     def delete_campaign(campaign_id, **options)
-      delete("campaigns/#{campaign_id}", params: options)
+      delete("campaigns/#{StreamChat.path_segment(campaign_id)}", params: options)
     end
 
     # Starts a campaign.
@@ -636,7 +636,7 @@ module StreamChat
       payload = {}
       payload['scheduled_for'] = StreamChat.normalize_timestamp(scheduled_for) if scheduled_for
       payload['stop_at'] = StreamChat.normalize_timestamp(stop_at) if stop_at
-      post("campaigns/#{campaign_id}/start", data: payload)
+      post("campaigns/#{StreamChat.path_segment(campaign_id)}/start", data: payload)
     end
 
     # Stops a campaign.
@@ -645,7 +645,7 @@ module StreamChat
     # @return [StreamChat::StreamResponse] API response
     sig { params(campaign_id: String).returns(StreamChat::StreamResponse) }
     def stop_campaign(campaign_id)
-      post("campaigns/#{campaign_id}/stop")
+      post("campaigns/#{StreamChat.path_segment(campaign_id)}/stop")
     end
 
     # Queries campaigns.
@@ -759,7 +759,7 @@ module StreamChat
     # Allows you to send custom events to a connected user.
     sig { params(user_id: String, event: StringKeyHash).returns(StreamChat::StreamResponse) }
     def send_user_event(user_id, event)
-      post("users/#{user_id}/event", data: event)
+      post("users/#{StreamChat.path_segment(user_id)}/event", data: event)
     end
 
     # Translates an existing message to another language. The source language
@@ -767,13 +767,13 @@ module StreamChat
     # If possible it is recommended to store the user language. See the documentation.
     sig { params(message_id: String, language: String).returns(StreamChat::StreamResponse) }
     def translate_message(message_id, language)
-      post("messages/#{message_id}/translate", data: { language: language })
+      post("messages/#{StreamChat.path_segment(message_id)}/translate", data: { language: language })
     end
 
     # Runs a message command action.
     sig { params(message_id: String, data: StringKeyHash).returns(StreamChat::StreamResponse) }
     def run_message_action(message_id, data)
-      post("messages/#{message_id}/action", data: data)
+      post("messages/#{StreamChat.path_segment(message_id)}/action", data: data)
     end
 
     # Creates a guest user.
@@ -808,7 +808,7 @@ module StreamChat
     # blocklists and configure your channel types to use them.
     sig { params(name: String).returns(StreamChat::StreamResponse) }
     def get_blocklist(name)
-      get("blocklists/#{name}")
+      get("blocklists/#{StreamChat.path_segment(name)}")
     end
 
     # Creates a blocklist.
@@ -832,7 +832,7 @@ module StreamChat
     # blocklists and configure your channel types to use them.
     sig { params(name: String, words: T::Array[String]).returns(StreamChat::StreamResponse) }
     def update_blocklist(name, words)
-      put("blocklists/#{name}", data: { words: words })
+      put("blocklists/#{StreamChat.path_segment(name)}", data: { words: words })
     end
 
     # Deletes a blocklist.
@@ -844,7 +844,7 @@ module StreamChat
     # blocklists and configure your channel types to use them.
     sig { params(name: String).returns(StreamChat::StreamResponse) }
     def delete_blocklist(name)
-      delete("blocklists/#{name}")
+      delete("blocklists/#{StreamChat.path_segment(name)}")
     end
 
     # Requests a channel export.
@@ -860,7 +860,7 @@ module StreamChat
     # Returns the status of a channel export. It contains the URL to the JSON file.
     sig { params(task_id: String).returns(StreamChat::StreamResponse) }
     def get_export_channel_status(task_id)
-      get("export_channels/#{task_id}")
+      get("export_channels/#{StreamChat.path_segment(task_id)}")
     end
 
     # Requests a users export.
@@ -876,7 +876,7 @@ module StreamChat
     # Returns the status of a task.
     sig { params(task_id: String).returns(StreamChat::StreamResponse) }
     def get_task(task_id)
-      get("tasks/#{task_id}")
+      get("tasks/#{StreamChat.path_segment(task_id)}")
     end
 
     # Delete users asynchronously. Use `get_task` to check the status of the task.
@@ -1044,19 +1044,19 @@ module StreamChat
     # Gets a comamnd.
     sig { params(name: String).returns(StreamChat::StreamResponse) }
     def get_command(name)
-      get("commands/#{name}")
+      get("commands/#{StreamChat.path_segment(name)}")
     end
 
     # Updates a command.
     sig { params(name: String, command: StringKeyHash).returns(StreamChat::StreamResponse) }
     def update_command(name, command)
-      put("commands/#{name}", data: command)
+      put("commands/#{StreamChat.path_segment(name)}", data: command)
     end
 
     # Deletes a command.
     sig { params(name: String).returns(StreamChat::StreamResponse) }
     def delete_command(name)
-      delete("commands/#{name}")
+      delete("commands/#{StreamChat.path_segment(name)}")
     end
 
     # Lists all commands.
@@ -1074,7 +1074,7 @@ module StreamChat
     # Gets a permission.
     sig { params(id: String).returns(StreamChat::StreamResponse) }
     def get_permission(id)
-      get("permissions/#{id}")
+      get("permissions/#{StreamChat.path_segment(id)}")
     end
 
     # Creates a new permission.
@@ -1086,13 +1086,13 @@ module StreamChat
     # Updates a permission.
     sig { params(id: String, permission: StringKeyHash).returns(StreamChat::StreamResponse) }
     def update_permission(id, permission)
-      put("permissions/#{id}", data: permission)
+      put("permissions/#{StreamChat.path_segment(id)}", data: permission)
     end
 
     # Deletes a permission by id.
     sig { params(id: String).returns(StreamChat::StreamResponse) }
     def delete_permission(id)
-      delete("permissions/#{id}")
+      delete("permissions/#{StreamChat.path_segment(id)}")
     end
 
     # Create a new role.
@@ -1104,7 +1104,7 @@ module StreamChat
     # Delete a role by name.
     sig { params(name: String).returns(StreamChat::StreamResponse) }
     def delete_role(name)
-      delete("roles/#{name}")
+      delete("roles/#{StreamChat.path_segment(name)}")
     end
 
     # List all roles.
@@ -1122,7 +1122,7 @@ module StreamChat
     # Delete a push provider by type and name.
     sig { params(type: String, name: String).returns(StreamChat::StreamResponse) }
     def delete_push_provider(type, name)
-      delete("push_providers/#{type}/#{name}")
+      delete("push_providers/#{StreamChat.path_segment(type)}/#{StreamChat.path_segment(name)}")
     end
 
     # Lists all push providers.
@@ -1154,7 +1154,7 @@ module StreamChat
     # Returns an import by id.
     sig { params(id: String).returns(StreamChat::StreamResponse) }
     def get_import(id)
-      get("imports/#{id}")
+      get("imports/#{StreamChat.path_segment(id)}")
     end
 
     # Lists imports. Options dictionary can contain 'offset' and 'limit' keys for pagination.
@@ -1182,7 +1182,7 @@ module StreamChat
     def create_reminder(message_id, user_id, remind_at = nil)
       data = { user_id: user_id }
       data[:remind_at] = StreamChat.normalize_timestamp(remind_at) if remind_at
-      post("messages/#{message_id}/reminders", data: data)
+      post("messages/#{StreamChat.path_segment(message_id)}/reminders", data: data)
     end
 
     # Updates a reminder for a message.
@@ -1194,7 +1194,7 @@ module StreamChat
     def update_reminder(message_id, user_id, remind_at = nil)
       data = { user_id: user_id }
       data[:remind_at] = StreamChat.normalize_timestamp(remind_at) if remind_at
-      patch("messages/#{message_id}/reminders", data: data)
+      patch("messages/#{StreamChat.path_segment(message_id)}/reminders", data: data)
     end
 
     # Deletes a reminder for a message.
@@ -1203,7 +1203,7 @@ module StreamChat
     # @return [StreamChat::StreamResponse] API response
     sig { params(message_id: String, user_id: String).returns(StreamChat::StreamResponse) }
     def delete_reminder(message_id, user_id)
-      delete("messages/#{message_id}/reminders", params: { user_id: user_id })
+      delete("messages/#{StreamChat.path_segment(message_id)}/reminders", params: { user_id: user_id })
     end
 
     # Queries reminders based on filter conditions.
@@ -1237,7 +1237,7 @@ module StreamChat
       data = {}
       data[:message] = message if message
       data[:scheduled_at] = StreamChat.normalize_timestamp(scheduled_at) if scheduled_at
-      patch("scheduled_messages/#{id}", data: data)
+      patch("scheduled_messages/#{StreamChat.path_segment(id)}", data: data)
     end
 
     # Deletes a scheduled message: cancels it so it is never sent, or removes a failed one.
@@ -1246,7 +1246,7 @@ module StreamChat
     # @return [StreamChat::StreamResponse] API response with scheduled_message
     sig { params(id: String).returns(StreamChat::StreamResponse) }
     def delete_scheduled_message(id)
-      delete("scheduled_messages/#{id}")
+      delete("scheduled_messages/#{StreamChat.path_segment(id)}")
     end
 
     # Sends a scheduled message right away.
@@ -1255,7 +1255,7 @@ module StreamChat
     # @return [StreamChat::StreamResponse] API response with scheduled_message
     sig { params(id: String).returns(StreamChat::StreamResponse) }
     def send_scheduled_message_now(id)
-      post("scheduled_messages/#{id}/send_now")
+      post("scheduled_messages/#{StreamChat.path_segment(id)}/send_now")
     end
 
     # Queries the scheduled messages of a user across channels: pending ones

@@ -1,6 +1,7 @@
 # typed: strict
 # frozen_string_literal: true
 
+require 'uri'
 require 'stream-chat/types'
 
 module StreamChat
@@ -23,5 +24,17 @@ module StreamChat
     when Time then timestamp.iso8601
     else timestamp
     end
+  end
+
+  # Percent-encodes a value as one RFC 3986 path segment, so that an ID holding
+  # characters such as "/", "?" or "#" never changes the endpoint of a request.
+  # Dot segments can't be encoded (URL parsers resolve them), so they are rejected.
+  sig { params(value: T.untyped).returns(String) }
+  def self.path_segment(value)
+    segment = value.to_s
+    raise ArgumentError, "path segment must not be nil, empty, '.' or '..', got #{value.inspect}" if ['', '.', '..'].include?(segment)
+
+    # Form encoding writes a space as "+", which is a literal plus sign in a path.
+    URI.encode_www_form_component(segment).gsub('+', '%20')
   end
 end
