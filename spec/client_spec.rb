@@ -307,8 +307,8 @@ describe StreamChat::Client do
   end
 
   it 'flags\unflags a user' do
-    @client.flag_user(@random_user[:id], user_id: @random_users[0][:id])
-    @client.unflag_user(@random_user[:id], user_id: @random_users[0][:id])
+    @client.flag_user(@random_user[:id], user_id: @random_users[1][:id])
+    @client.unflag_user(@random_user[:id], user_id: @random_users[1][:id])
   end
 
   it 'flags\unflags message' do
