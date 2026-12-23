@@ -6,3 +6,5 @@
 # in these stale stubs. They cover dev tools (rake, rspec, rubocop) that don't
 # need type checking. Migrate to Tapioca in a follow-up to replace all stubs.
 --disable-watchman
+# faraday 2.17.0 ships rbi/faraday.rbi with signatures but no `# typed:` sigil.
+--suppress-error-code=5038
