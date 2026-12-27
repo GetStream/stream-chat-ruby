@@ -108,6 +108,9 @@ module StreamChat
     # You can set an `exp` (expires at) or `iat` (issued at) claim as well.
     sig { params(user_id: String, exp: T.nilable(Integer), iat: T.nilable(Integer)).returns(String) }
     def create_token(user_id, exp = nil, iat = nil)
+      # A token whose user_id is missing or empty is not a user token.
+      raise ArgumentError, 'user_id is required' if user_id.to_s.empty?
+
       payload = { user_id: user_id }
       payload['exp'] = exp unless exp.nil?
       payload['iat'] = iat unless iat.nil?
