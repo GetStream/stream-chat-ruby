@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.27.2](https://github.com/GetStream/stream-chat-ruby/compare/v3.27.1...v3.27.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* encode path segments in request urls ([#236](https://github.com/GetStream/stream-chat-ruby/issues/236)) ([b1c1fe1](https://github.com/GetStream/stream-chat-ruby/commit/b1c1fe176398455f2da58e8df8315b90939db46f))
+* refuse an empty user id when creating a user token ([#237](https://github.com/GetStream/stream-chat-ruby/issues/237)) ([90422d5](https://github.com/GetStream/stream-chat-ruby/commit/90422d5c6e82849b9d21d4750fa7b85f32e25cc9))
+
+
+### Other
+
+* update SECURITY.md to use private vulnerability reporting ([#233](https://github.com/GetStream/stream-chat-ruby/issues/233)) ([20d1a43](https://github.com/GetStream/stream-chat-ruby/commit/20d1a43428ae36118594b34b1dc67fd22c92320a))
+
 ### [3.27.1](https://github.com/GetStream/stream-chat-ruby/compare/v3.27.0...v3.27.1) (2026-11-17)
 
 
